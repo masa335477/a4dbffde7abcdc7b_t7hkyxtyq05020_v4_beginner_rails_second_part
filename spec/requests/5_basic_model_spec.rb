@@ -1,6 +1,6 @@
 RSpec.describe 'コントローラとビュー', type: :request do
   describe 'UsersControllerで' do
-    let(:ages) { [20, 21, 50] }
+    let(:ages) { [19, 20, 21, 50, 51] }
     before do
       ages.each { |age| create(:user, age: age) }
       get path

@@ -5,8 +5,10 @@ class UsersController < ApplicationController
 
   # GET /users or /users.json
   def index
-    @users = User.where(age: 20..50)
-    @users = User.order(age: :desc)
+    @users_age = User.pluck(:age)
+    @users = User.where(age:20..50).count
+    @users = User.order(age: :desc).count
+    @users = User.where(age:20..50).order(age: :desc)
   end
 
   # GET /users/1 or /users/1.json
