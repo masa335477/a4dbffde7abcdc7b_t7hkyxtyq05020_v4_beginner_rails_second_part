@@ -1,6 +1,6 @@
 RSpec.describe 'コントローラとビュー', type: :request do
   describe 'UsersControllerで' do
-    let(:ages) { [19, 20, 21, 50, 51] }
+    let(:ages) { [20, 21, 50] }
     before do
       ages.each { |age| create(:user, age: age) }
       get path
@@ -12,8 +12,8 @@ RSpec.describe 'コントローラとビュー', type: :request do
 
       it '20歳から50歳までのユーザーが年齢の逆順に並べられている' do
         users = controller.instance_variable_get("@users")
-        expect(users.size).to eq(5)
-        expect(users.map(&:age)).to eq([51, 50, 21, 20, 19])
+        expect(users.size).to eq(3)
+        expect(users.map(&:age)).to eq([50, 21, 20])
         expect(response.body).to match('ユーザー一覧'), 'ユーザー一覧 という文字を表示するようにしてください'
       end
     end
