@@ -20,6 +20,8 @@ class UsersController < ApplicationController
     @user = User.new
     @user.name = "らんてくん"
     @user.age = 20
+    @user.tel = "03-1111-2222"
+    @user.address = "東京都千代田区丸の内1-1-1"
   end
 
   # GET /users/1/edit
@@ -72,7 +74,7 @@ class UsersController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def user_params
-      params.require(:user).permit(:name, :age)
+      params.require(:user).permit(:name, :age, :tel, :address)
     end
 
     def set_index_title
